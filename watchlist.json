@@ -1,0 +1,6 @@
+[
+  {"ticker": "AAPL", "name": "Apple", "cik": 320193},
+  {"ticker": "MSFT", "name": "Microsoft", "cik": 789019},
+  {"ticker": "NVDA", "name": "NVIDIA", "cik": 1045810},
+  {"ticker": "TSLA", "name": "Tesla", "cik": 1318605}
+]

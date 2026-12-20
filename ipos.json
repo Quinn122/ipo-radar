@@ -1,0 +1,6 @@
+[
+  {"name": "OpenAI", "sector": "AI", "expected": "2027", "status": "Reported, no confirmed date", "source": "https://www.kiplinger.com/investing/stocks/upcoming-ipos"},
+  {"name": "Databricks", "sector": "Software", "expected": "2027", "status": "Watch list, no confirmed date", "source": "https://www.kiplinger.com/investing/stocks/upcoming-ipos"},
+  {"name": "Grayscale Investments", "sector": "Digital assets", "expected": "2027", "status": "Watch list, no confirmed date", "source": "https://www.kiplinger.com/investing/stocks/upcoming-ipos"},
+  {"name": "SB Energy", "sector": "Data center infrastructure", "expected": "2027", "status": "Watch list, no confirmed date", "source": "https://www.kiplinger.com/investing/stocks/upcoming-ipos"}
+]
