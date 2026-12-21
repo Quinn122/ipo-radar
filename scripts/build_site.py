@@ -39,11 +39,15 @@ note_cards = note_cards or "<p class='empty'>No AI notes yet. They appear after 
 ev_rows = "".join(
     "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
         e(v["filed"]), e(v["ticker"]), e(", ".join(v["labels"]) or "Routine filing"), link(v["url"], "filing"))
-    for v in events[:40]) or '<tr><td colspan="4">No filings yet. Run the daily workflow once.</td></tr>'
+    for v in [x for x in events if x.get('importance') == 'high'][:50]) or '<tr><td colspan="4">No major filings yet. Routine filings are hidden.</td></tr>'
 
-cal_rows = "".join("<tr><td>%s</td><td>%s</td></tr>" % (e(c["date"]), e(c["title"])) for c in cal.get("events", []))
+today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+upcoming = sorted((c for c in cal.get("events", []) if c["date"] >= today), key=lambda c: (c["date"], c["title"]))[:80]
+cal_rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+    e(c["date"]), e(c.get("time", "")), e(c["title"]), link(c.get("url", ""), c.get("source", "source"))) for c in upcoming)
 cal_links = " ".join(link(s["url"], s["label"]) for s in cal.get("sources", []))
-cal_block = ("<table><tbody>%s</tbody></table>" % cal_rows if cal_rows else "") + "<p>Official calendars: %s</p>" % cal_links
+cal_block = ('<div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Source</th></tr></thead><tbody>%s</tbody></table></div>' % cal_rows
+             if cal_rows else "") + "<p>Always confirm on the official calendars: %s</p>" % cal_links
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
