@@ -1,5 +1,126 @@
 [
  {
+  "id": "0000858877-26-000212",
+  "ticker": "CSCO",
+  "name": "CISCO SYSTEMS, INC.",
+  "filed": "2026-12-17",
+  "items": [
+   "5.07"
+  ],
+  "labels": [
+   "Other"
+  ],
+  "importance": "routine",
+  "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/csco-20261215.htm"
+ },
+ {
+  "id": "0001467373-26-000056",
+  "ticker": "ACN",
+  "name": "Accenture plc",
+  "filed": "2026-12-17",
+  "items": [
+   "2.02",
+   "9.01"
+  ],
+  "labels": [
+   "Earnings results"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/acn-20261217.htm"
+ },
+ {
+  "id": "0000320187-26-000222",
+  "ticker": "NKE",
+  "name": "NIKE, Inc.",
+  "filed": "2026-12-17",
+  "items": [
+   "2.02",
+   "9.01"
+  ],
+  "labels": [
+   "Earnings results"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/nke-20261217.htm"
+ },
+ {
+  "id": "0001193125-26-497514",
+  "ticker": "JPM",
+  "name": "JPMORGAN CHASE & CO",
+  "filed": "2026-12-15",
+  "items": [
+   "8.01",
+   "9.01"
+  ],
+  "labels": [
+   "Other events"
+  ],
+  "importance": "routine",
+  "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm"
+ },
+ {
+  "id": "0001193125-26-495937",
+  "ticker": "ORCL",
+  "name": "ORACLE CORP",
+  "filed": "2026-12-14",
+  "items": [
+   "2.02",
+   "8.01",
+   "9.01"
+  ],
+  "labels": [
+   "Earnings results",
+   "Other events"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm"
+ },
+ {
+  "id": "0000200406-26-000221",
+  "ticker": "JNJ",
+  "name": "JOHNSON & JOHNSON",
+  "filed": "2026-12-14",
+  "items": [
+   "5.02",
+   "9.01"
+  ],
+  "labels": [
+   "Executive or director change"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm"
+ },
+ {
+  "id": "0001552781-26-000573",
+  "ticker": "KO",
+  "name": "COCA COLA CO",
+  "filed": "2026-12-14",
+  "items": [
+   "5.02",
+   "9.01"
+  ],
+  "labels": [
+   "Executive or director change"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000573/e26465_ko-8k.htm"
+ },
+ {
+  "id": "0000909832-26-000181",
+  "ticker": "COST",
+  "name": "COSTCO WHOLESALE CORP /NEW",
+  "filed": "2026-12-10",
+  "items": [
+   "2.02",
+   "9.01"
+  ],
+  "labels": [
+   "Earnings results"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/cost-20261210.htm"
+ },
+ {
   "id": "0001193125-26-492053",
   "ticker": "MSFT",
   "name": "Microsoft",
@@ -28,6 +149,81 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
  },
  {
+  "id": "0001730168-26-000089",
+  "ticker": "AVGO",
+  "name": "Broadcom Inc.",
+  "filed": "2026-12-09",
+  "items": [
+   "2.02",
+   "8.01",
+   "9.01"
+  ],
+  "labels": [
+   "Earnings results",
+   "Other events"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm"
+ },
+ {
+  "id": "0000796343-26-000177",
+  "ticker": "ADBE",
+  "name": "ADOBE INC.",
+  "filed": "2026-12-09",
+  "items": [
+   "2.02",
+   "9.01"
+  ],
+  "labels": [
+   "Earnings results"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm"
+ },
+ {
+  "id": "0001628280-26-077948",
+  "ticker": "META",
+  "name": "Meta Platforms, Inc.",
+  "filed": "2026-12-08",
+  "items": [
+   "5.02"
+  ],
+  "labels": [
+   "Executive or director change"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
+ },
+ {
+  "id": "0000200406-26-000207",
+  "ticker": "JNJ",
+  "name": "JOHNSON & JOHNSON",
+  "filed": "2026-12-08",
+  "items": [
+   "7.01",
+   "9.01"
+  ],
+  "labels": [
+   "Reg FD disclosure"
+  ],
+  "importance": "routine",
+  "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/jnj-20261208.htm"
+ },
+ {
+  "id": "0000002488-26-000223",
+  "ticker": "AMD",
+  "name": "ADVANCED MICRO DEVICES INC",
+  "filed": "2026-12-08",
+  "items": [
+   "5.02"
+  ],
+  "labels": [
+   "Executive or director change"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
+ },
+ {
   "id": "0001628280-26-077532",
   "ticker": "TSLA",
   "name": "Tesla",
@@ -40,5 +236,48 @@
   ],
   "importance": "routine",
   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm"
+ },
+ {
+  "id": "0000059478-26-000127",
+  "ticker": "LLY",
+  "name": "ELI LILLY & Co",
+  "filed": "2026-12-07",
+  "items": [
+   "8.01"
+  ],
+  "labels": [
+   "Other events"
+  ],
+  "importance": "routine",
+  "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm"
+ },
+ {
+  "id": "0000019617-26-000424",
+  "ticker": "JPM",
+  "name": "JPMORGAN CHASE & CO",
+  "filed": "2026-12-07",
+  "items": [
+   "5.02"
+  ],
+  "labels": [
+   "Executive or director change"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm"
+ },
+ {
+  "id": "0001467373-26-000051",
+  "ticker": "ACN",
+  "name": "Accenture plc",
+  "filed": "2026-12-07",
+  "items": [
+   "5.02",
+   "9.01"
+  ],
+  "labels": [
+   "Executive or director change"
+  ],
+  "importance": "high",
+  "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm"
  }
 ]
