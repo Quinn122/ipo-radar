@@ -1,4 +1,438 @@
-{"sources": [
-  {"label": "Federal Reserve meeting calendar", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
-  {"label": "BLS release schedule (CPI, jobs)", "url": "https://www.bls.gov/schedule/news_release/"}
-], "events": []}
+{
+ "sources": [
+  {
+   "label": "Fed meeting calendar",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "label": "BLS release schedule",
+   "url": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "label": "BEA release schedule",
+   "url": "https://www.bea.gov/news/schedule"
+  }
+ ],
+ "events": [
+  {
+   "date": "2027-01-08",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Dec data",
+   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Dec data",
+   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Dec data",
+   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-01-27",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Dec 2026 data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-02-05",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Jan data",
+   "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Jan data",
+   "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-02-12",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Jan data",
+   "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-02-25",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Jan data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-03-05",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Feb data",
+   "url": "https://www.bls.gov/schedule/2027/03_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-03-10",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Feb data",
+   "url": "https://www.bls.gov/schedule/2027/03_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-03-12",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Feb data",
+   "url": "https://www.bls.gov/schedule/2027/03_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-03-17",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-03-31",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Feb data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-04-02",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Mar data",
+   "url": "https://www.bls.gov/schedule/2027/04_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-04-13",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Mar data",
+   "url": "https://www.bls.gov/schedule/2027/04_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-04-14",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Mar data",
+   "url": "https://www.bls.gov/schedule/2027/04_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-04-28",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "8:30am ET",
+   "title": "US GDP, Q1 advance estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Mar data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-05-07",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Apr data",
+   "url": "https://www.bls.gov/schedule/2027/05_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-05-12",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Apr data",
+   "url": "https://www.bls.gov/schedule/2027/05_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-05-13",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Apr data",
+   "url": "https://www.bls.gov/schedule/2027/05_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-05-27",
+   "time": "8:30am ET",
+   "title": "US GDP, Q1 second estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-05-27",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Apr data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-06-04",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), May data",
+   "url": "https://www.bls.gov/schedule/2027/06_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-06-09",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-06-10",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, May data",
+   "url": "https://www.bls.gov/schedule/2027/06_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-06-11",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), May data",
+   "url": "https://www.bls.gov/schedule/2027/06_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-07-02",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Jun data",
+   "url": "https://www.bls.gov/schedule/2027/07_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-07-14",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Jun data",
+   "url": "https://www.bls.gov/schedule/2027/07_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-07-15",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Jun data",
+   "url": "https://www.bls.gov/schedule/2027/07_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-07-28",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-08-06",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Jul data",
+   "url": "https://www.bls.gov/schedule/2027/08_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-08-10",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Jul data",
+   "url": "https://www.bls.gov/schedule/2027/08_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-08-11",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Jul data",
+   "url": "https://www.bls.gov/schedule/2027/08_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-08-25",
+   "time": "8:30am ET",
+   "title": "US GDP, Q2 second estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-08-25",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Jul data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-09-03",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Aug data",
+   "url": "https://www.bls.gov/schedule/2027/09_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-09-10",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Aug data",
+   "url": "https://www.bls.gov/schedule/2027/09_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-09-14",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Aug data",
+   "url": "https://www.bls.gov/schedule/2027/09_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-09-15",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-09-22",
+   "time": "8:30am ET",
+   "title": "US GDP, Q2 third estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-09-30",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Aug data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-10-14",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Sep data",
+   "url": "https://www.bls.gov/schedule/2027/10_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-10-15",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Sep data",
+   "url": "https://www.bls.gov/schedule/2027/10_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-10-27",
+   "time": "",
+   "title": "FOMC strategy meeting (no rate decision)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-10-28",
+   "time": "8:30am ET",
+   "title": "US GDP, Q3 advance estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-10-28",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Sep data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-11-05",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Oct data",
+   "url": "https://www.bls.gov/schedule/2027/11_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-11-10",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Oct data",
+   "url": "https://www.bls.gov/schedule/2027/11_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-11-12",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Oct data",
+   "url": "https://www.bls.gov/schedule/2027/11_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-11-17",
+   "time": "2:00pm ET",
+   "title": "Fed interest rate decision (FOMC)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "source": "Fed"
+  },
+  {
+   "date": "2027-11-24",
+   "time": "8:30am ET",
+   "title": "US GDP, Q3 second estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-11-24",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Oct data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-12-03",
+   "time": "8:30am ET",
+   "title": "US jobs report (Employment Situation), Nov data",
+   "url": "https://www.bls.gov/schedule/2027/12_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-12-10",
+   "time": "8:30am ET",
+   "title": "US CPI inflation, Nov data",
+   "url": "https://www.bls.gov/schedule/2027/12_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-12-15",
+   "time": "8:30am ET",
+   "title": "US PPI (producer prices), Nov data",
+   "url": "https://www.bls.gov/schedule/2027/12_sched_list.htm",
+   "source": "BLS"
+  },
+  {
+   "date": "2027-12-22",
+   "time": "8:30am ET",
+   "title": "US GDP, Q3 third estimate",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  },
+  {
+   "date": "2027-12-22",
+   "time": "8:30am ET",
+   "title": "US personal income & outlays (incl. PCE inflation), Nov data",
+   "url": "https://www.bea.gov/news/schedule",
+   "source": "BEA"
+  }
+ ]
+}
