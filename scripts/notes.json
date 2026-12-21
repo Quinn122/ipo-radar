@@ -1,1 +1,61 @@
-{}
+{
+ "NVDA": {
+  "date": "2026-12-21",
+  "stance": "neutral",
+  "summary": "NVIDIA filed details of executive pay changes. It says CEO Jen-Hsun Huang resigned on November 11, 2026 over breaches of the company's code of conduct and conflict-of-interest policy, giving up about $189 million of unvested equity. He was later reinstated, and his salary is cut to $1 with no cash bonus or new equity through fiscal 2028. CFO Colette Kress served as interim CEO in November and gets a $250,000 cash payment and a $20 million stock grant.",
+  "bull": "The company moved quickly to restore its CEO, and it granted retention awards of $15 million each to four other senior executives to keep the leadership team stable.",
+  "bear": "A CEO leaving over a conduct violation, even briefly, is a governance red flag, and the filing does not explain what the violations were.",
+  "risks": [
+   "The filing does not describe the conduct violations, so the seriousness is unclear",
+   "Leadership instability and a possible board or investor reaction",
+   "Large retention grants add stock-based compensation cost"
+  ],
+  "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+ },
+ "AMD": {
+  "date": "2026-12-21",
+  "stance": "neutral",
+  "summary": "AMD named Mark Papermaster President, while he stays Chief Technology Officer. Separately, Forrest Norrod, head of the data center business, told the company he will retire effective September 16, 2027. Until then he moves to an advisory role focused on networking and systems strategy.",
+  "bull": "Promoting its long-serving technology chief signals continuity, and Norrod's departure is spread over nine months.",
+  "bear": "The data center unit is a key growth area, and its long-time leader is stepping away.",
+  "risks": [
+   "The filing does not say who will lead the data center unit",
+   "Leadership transition during a competitive period in AI chips"
+  ],
+  "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
+ },
+ "JPM": {
+  "date": "2026-12-21",
+  "stance": "neutral",
+  "summary": "JPMorgan elected Paul Ryan, the former Speaker of the US House of Representatives and a partner at Solamere Capital, to its board effective December 7, 2026. He joins the Risk Committee and will also serve on boards of two subsidiaries.",
+  "bull": "Adds a board member with extensive government and policy experience, placed on the risk oversight committee.",
+  "bear": "No direct financial impact, so there is little here for the numbers.",
+  "risks": [
+   "Board appointments rarely move results; watch for any related policy or conflict-of-interest questions"
+  ],
+  "source": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm"
+ },
+ "META": {
+  "date": "2026-12-21",
+  "stance": "neutral",
+  "summary": "Meta's board decided that Chief Technology Officer Andrew Bosworth no longer needs to be formally designated a Section 16 officer. He keeps his CTO role and responsibilities.",
+  "bull": "Nothing changes in his job, so there is no operational disruption.",
+  "bear": "The filing gives no reason for the change, which can raise questions even if it is routine.",
+  "risks": [
+   "The reason for the change is not stated, so it is hard to tell whether it is only administrative"
+  ],
+  "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
+ },
+ "ORCL": {
+  "date": "2026-12-21",
+  "stance": "neutral",
+  "summary": "Oracle announced results for its fiscal second quarter ended November 30, 2026, but the figures are in an attached press release, not in this filing. The filing itself confirms dividends: $0.50 per common share, payable January 25, 2027 to holders of record on January 8, and the scheduled preferred stock dividend payable January 15, 2027.",
+  "bull": "The board kept the common dividend going alongside the results.",
+  "bear": "This note cannot judge the quarter, because revenue and profit are not in the filing text I read.",
+  "risks": [
+   "Quarterly numbers were not reviewed, so the stance is neutral by default",
+   "Read the attached press release for revenue, profit and guidance"
+  ],
+  "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm"
+ }
+}
