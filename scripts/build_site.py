@@ -16,6 +16,7 @@ def link(url, text):
     return '<a href="%s" rel="noopener">%s</a>' % (e(url, True), e(text)) if str(url).startswith("https://") else e(text)
 
 ipos, events = load("ipos.json", []), load("events.json", [])
+earn = load("earnings.json", [])
 notes, cal = load("notes.json", {}), load("calendar.json", {"sources": [], "events": []})
 
 ipo_rows = "".join(
@@ -49,6 +50,23 @@ cal_links = " ".join(link(s["url"], s["label"]) for s in cal.get("sources", []))
 cal_block = ('<div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Source</th></tr></thead><tbody>%s</tbody></table></div>' % cal_rows
              if cal_rows else "") + "<p>Always confirm on the official calendars: %s</p>" % cal_links
 
+def money(v):
+    if v is None:
+        return "n/a"
+    a = abs(v)
+    s = "%.2fB" % (a / 1e9) if a >= 1e9 else "%.0fM" % (a / 1e6) if a >= 1e6 else "%.0f" % a
+    return ("-$" if v < 0 else "$") + s
+
+def pct(v):
+    return "n/a" if v is None else "%+.1f%%" % v
+
+earn_rows = "".join(
+    "<tr><td>%s</td><td>%s %s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+        e(x["ticker"]), e(x["period"]), e(x.get("period_end") or ""), money(x["revenue"]), pct(x["revenue_yoy"]),
+        money(x["net_income"]), pct(x["net_income_yoy"]),
+        "n/a" if x["eps"] is None else "%.2f" % x["eps"], link(x["url"], "filing"))
+    for x in earn[:40]) or '<tr><td colspan="8">No earnings data yet. It appears after the next daily run.</td></tr>'
+
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%%NAME%%: upcoming IPOs, filings and daily AI notes</title>
@@ -76,6 +94,7 @@ label{display:grid;gap:.2rem;font-size:.9rem;color:var(--mute)}input{font:inheri
 <p class="lede">Upcoming IPOs, company filings and plain-English notes, updated every weekday. Dates move often, so each row links to its source.</p>
 <h2>Upcoming IPOs</h2><div class="wrap"><table><thead><tr><th>Company</th><th>Sector</th><th>Expected</th><th>Status</th><th></th></tr></thead><tbody>%%IPOS%%</tbody></table></div>
 <h2>Daily AI notes</h2>%%NOTES%%
+<h2>Latest reported earnings</h2><p class="empty">From each company latest 10-Q or 10-K. Change is versus the same period last year. n/a means the figure was not found.</p><div class="wrap"><table><thead><tr><th>Ticker</th><th>Period</th><th>Revenue</th><th>Change</th><th>Net income</th><th>Change</th><th>EPS</th><th></th></tr></thead><tbody>%%EARN%%</tbody></table></div>
 <h2>Latest company filings</h2><div class="wrap"><table><thead><tr><th>Filed</th><th>Ticker</th><th>What happened</th><th></th></tr></thead><tbody>%%EVENTS%%</tbody></table></div>
 <h2>Economic calendar</h2>%%CAL%%
 <h2>Position size calculator</h2>
@@ -94,6 +113,6 @@ ids.forEach(function(x){x.addEventListener("input",go)});go()})();
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(
     PAGE.replace("%%NAME%%", e(SITE_NAME)).replace("%%IPOS%%", ipo_rows).replace("%%NOTES%%", note_cards)
-        .replace("%%EVENTS%%", ev_rows).replace("%%CAL%%", cal_block)
+        .replace("%%EVENTS%%", ev_rows).replace("%%EARN%%", earn_rows).replace("%%CAL%%", cal_block)
         .replace("%%UPDATED%%", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")), encoding="utf-8")
 print("built", OUT / "index.html")
