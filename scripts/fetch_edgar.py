@@ -34,6 +34,22 @@ def parse(sub, entry, since):
                     "importance": "high" if high else "routine", "url": url})
     return out
 
+def resolve(watch, mapping):
+    """Accept tickers ('AAPL') or full entries; return entries with cik and name."""
+    by_ticker = {v["ticker"].upper(): v for v in mapping.values()}
+    out = []
+    for w in watch:
+        if isinstance(w, dict) and w.get("cik"):
+            out.append(w)
+            continue
+        t = (w if isinstance(w, str) else w.get("ticker", "")).upper()
+        hit = by_ticker.get(t)
+        if hit:
+            out.append({"ticker": t, "name": hit["title"], "cik": int(hit["cik_str"])})
+        else:
+            print("unknown ticker, skipped:", t)
+    return out
+
 def get_json(url, ua):
     req = urllib.request.Request(url, headers={"User-Agent": ua})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -44,6 +60,8 @@ def main():
     if not ua:
         raise SystemExit("Set SEC_USER_AGENT to 'Your Name your@email.com' (SEC requires it).")
     watch = json.loads((ROOT / "config" / "watchlist.json").read_text())
+    mapping = get_json("https://www.sec.gov/files/company_tickers.json", ua)
+    watch = resolve(watch, mapping)
     path = DATA / "events.json"
     events = {e["id"]: e for e in json.loads(path.read_text())}
     since = (date.today() - timedelta(days=14)).isoformat()
@@ -55,7 +73,7 @@ def main():
         except Exception as exc:  # keep going if one company fails
             print("skip", entry["ticker"], exc)
         time.sleep(0.2)  # stay well under SEC's 10 requests/second limit
-    keep = sorted(events.values(), key=lambda e: e["filed"], reverse=True)[:300]
+    keep = sorted(events.values(), key=lambda e: e["filed"], reverse=True)[:600]
     path.write_text(json.dumps(keep, indent=1))
     print("events saved:", len(keep))
 
