@@ -47,8 +47,92 @@ upcoming = sorted((c for c in cal.get("events", []) if c["date"] >= today), key=
 cal_rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
     e(c["date"]), e(c.get("time", "")), e(c["title"]), link(c.get("url", ""), c.get("source", "source"))) for c in upcoming)
 cal_links = " ".join(link(s["url"], s["label"]) for s in cal.get("sources", []))
-cal_block = ('<div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Source</th></tr></thead><tbody>%s</tbody></table></div>' % cal_rows
-             if cal_rows else "") + "<p>Always confirm on the official calendars: %s</p>" % cal_links
+CAL_TEMPLATE = r"""<div class="cal-tools">
+<label>Search events<input id="cal-q" type="search" placeholder="CPI, Fed, March"></label>
+<label>Go to date<input id="cal-date" type="date"></label>
+<div class="cal-view" role="group" aria-label="Calendar view"><button class="btn" type="button" id="v-month" aria-pressed="true">Month</button> <button class="btn" type="button" id="v-list" aria-pressed="false">All events list</button></div></div>
+<div class="legend"><span><i class="sw k-fed"></i>Fed rate decisions</span><span><i class="sw k-bls"></i>Jobs and inflation (BLS)</span><span><i class="sw k-bea"></i>GDP and spending (BEA)</span></div>
+<p id="cal-status" class="sub" aria-live="polite"></p>
+<div id="cal-month"><div class="cal-bar"><button class="btn" type="button" id="cal-prev">Previous</button><h3 id="cal-title"></h3><button class="btn" type="button" id="cal-next">Next</button><button class="btn" type="button" id="cal-today">Today</button></div>
+<div id="cal-grid"></div><div id="cal-detail" class="cal-detail" aria-live="polite"></div></div>
+<div id="cal-list" class="wrap" hidden></div>
+<noscript><div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Source</th></tr></thead><tbody>%%CALROWS%%</tbody></table></div></noscript>
+<p class="sub">Times are US Eastern. Always confirm on the official calendars: %%CALLINKS%%</p>
+<script type="application/json" id="cal-data">%%CALJSON%%</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById("cal-data").textContent);
+D.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.title<b.title?-1:1)});
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function pad(n){return (n<10?"0":"")+n}
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var now=new Date(),today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+if(!D.length){$("cal-grid").textContent="No events yet.";return}
+var first=D.filter(function(e){return e.date>=today})[0]||D[D.length-1];
+function ym(ds){return {y:+ds.slice(0,4),m:+ds.slice(5,7)-1}}
+var cur=ym(first.date),view="month",q="",sel=first.date;
+function kind(e){return /Fed|FOMC/.test(e.title)?"fed":e.source==="BLS"?"bls":"bea"}
+function short(e){var t=e.title;
+if(/FOMC strategy/.test(t))return "Fed strategy";if(/Fed interest/.test(t))return "Fed decision";
+if(/CPI/.test(t))return "CPI";if(/PPI/.test(t))return "PPI";if(/jobs report/.test(t))return "Jobs report";
+if(/GDP/.test(t))return "GDP "+(t.match(/Q\d/)||[""])[0];if(/personal income/.test(t))return "PCE and income";return t}
+function match(e){return !q||(e.title+" "+e.date+" "+e.source+" "+MN[+e.date.slice(5,7)-1]).toLowerCase().indexOf(q)>-1}
+function lnk(e){var a=el("a",null,e.source||"source");if(/^https:\/\//.test(e.url))a.href=e.url;a.rel="noopener";return a}
+function render(){
+var all=D.filter(match),by={};all.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e)});
+var st=$("cal-status");st.textContent="";
+if(q){st.appendChild(document.createTextNode(all.length+(all.length===1?" event matches.":" events match.")));
+var inCur=all.some(function(e){var p=ym(e.date);return p.y===cur.y&&p.m===cur.m});
+if(view==="month"&&all.length&&!inCur){var gb=el("button","btn","Go to first match");gb.type="button";
+gb.addEventListener("click",function(){cur=ym(all[0].date);sel=all[0].date;render()});
+st.appendChild(document.createTextNode(" Nothing this month. "));st.appendChild(gb)}}
+$("cal-month").hidden=view!=="month";$("cal-list").hidden=view!=="list";
+$("v-month").setAttribute("aria-pressed",view==="month");$("v-list").setAttribute("aria-pressed",view==="list");
+if(view==="list"){var L=$("cal-list");L.textContent="";
+if(!all.length){L.appendChild(el("p","empty","No events match your search."));return}
+var tb=el("table"),th=el("thead"),hr=el("tr");["Date","Time","Event","Source"].forEach(function(h){hr.appendChild(el("th",null,h))});th.appendChild(hr);tb.appendChild(th);
+var body=el("tbody"),last="";
+all.forEach(function(e){var mk=e.date.slice(0,7);
+if(mk!==last){last=mk;var r=el("tr","mh"),h=el("th",null,MN[+e.date.slice(5,7)-1]+" "+e.date.slice(0,4));h.colSpan=4;r.appendChild(h);body.appendChild(r)}
+var tr=el("tr",e.date<today?"past":"");tr.appendChild(el("td",null,e.date));tr.appendChild(el("td",null,e.time));
+tr.appendChild(el("td",null,e.title));var c=el("td");c.appendChild(lnk(e));tr.appendChild(c);body.appendChild(tr)});
+tb.appendChild(body);L.appendChild(tb);return}
+$("cal-title").textContent=MN[cur.m]+" "+cur.y;
+var g=$("cal-grid");g.textContent="";
+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d){g.appendChild(el("div","dow",d))});
+var lead=(new Date(Date.UTC(cur.y,cur.m,1)).getUTCDay()+6)%7,dim=new Date(Date.UTC(cur.y,cur.m+1,0)).getUTCDate();
+for(var i=0;i<lead;i++)g.appendChild(el("div","cell blank"));
+for(var d=1;d<=dim;d++){(function(d){
+var ds=cur.y+"-"+pad(cur.m+1)+"-"+pad(d),evs=by[ds]||[];
+var c=el("button","cell"+(ds===today?" today":"")+(ds===sel?" sel":""));c.type="button";
+c.setAttribute("aria-label",ds+", "+evs.length+(evs.length===1?" event":" events"));
+c.appendChild(el("span","dn",d));
+evs.slice(0,3).forEach(function(e){c.appendChild(el("span","ev k-"+kind(e),short(e)))});
+if(evs.length>3)c.appendChild(el("span","more","+"+(evs.length-3)+" more"));
+c.addEventListener("click",function(){sel=ds;render()});g.appendChild(c)})(d)}
+var dt=$("cal-detail");dt.textContent="";
+if(!sel){dt.appendChild(el("p","empty","Select a day to see its events."));return}
+var sd=new Date(Date.UTC(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8,10)));
+dt.appendChild(el("h3",null,sd.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})));
+var de=by[sel]||[];
+if(!de.length)dt.appendChild(el("p","empty","No events on this day."));
+de.forEach(function(e){var row=el("p","dev");var sw=el("i","sw k-"+kind(e));row.appendChild(sw);
+row.appendChild(el("b",null,e.title));row.appendChild(document.createTextNode(e.time?" at "+e.time+". ":". "));row.appendChild(lnk(e));dt.appendChild(row)})}
+function go(n){cur.m+=n;if(cur.m<0){cur.m=11;cur.y--}if(cur.m>11){cur.m=0;cur.y++}render()}
+$("cal-prev").addEventListener("click",function(){go(-1)});$("cal-next").addEventListener("click",function(){go(1)});
+$("cal-today").addEventListener("click",function(){cur=ym(today);sel=today;render()});
+$("v-month").addEventListener("click",function(){view="month";render()});$("v-list").addEventListener("click",function(){view="list";render()});
+$("cal-q").addEventListener("input",function(){q=this.value.trim().toLowerCase();render()});
+$("cal-date").addEventListener("change",function(){if(this.value){cur=ym(this.value);sel=this.value;view="month";render()}});
+render()})();
+</script>"""
+
+all_ev = sorted(cal.get("events", []), key=lambda c: (c["date"], c["title"]))
+cal_json = json.dumps([{k: c.get(k, "") for k in ("date", "time", "title", "url", "source")} for c in all_ev]).replace("<", "\\u003c")
+cal_static = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+    e(c["date"]), e(c.get("time", "")), e(c["title"]), link(c.get("url", ""), c.get("source", "source"))) for c in all_ev)
+cal_block = CAL_TEMPLATE.replace("%%CALJSON%%", cal_json).replace("%%CALROWS%%", cal_static).replace("%%CALLINKS%%", cal_links)
 
 def money(v):
     if v is None:
@@ -136,6 +220,24 @@ label{display:grid;gap:.25rem;font-size:.9rem;color:var(--mute)}input{font:inher
 .empty{color:var(--mute);grid-column:1/-1}
 .foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem;max-width:80ch}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:2rem}.radar{width:min(100%,320px)}.glance div+div{border-left:0;padding-left:0}.glance div{border-bottom:1px solid var(--line);margin-right:0}}
+:root{--c-bls:#1a6fb0;--c-bea:#6b4fb3}@media (prefers-color-scheme:dark){:root{--c-bls:#5fb0ee;--c-bea:#b79cf0}}
+.k-fed{--k:var(--amber)}.k-bls{--k:var(--c-bls)}.k-bea{--k:var(--c-bea)}
+.cal-tools{display:flex;flex-wrap:wrap;gap:.9rem;align-items:end;margin-bottom:.9rem}.cal-view{display:flex;gap:.4rem}
+.cal-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}.cal-bar h3{font-size:1.4rem;min-width:11ch}
+.btn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.45rem .85rem;cursor:pointer}
+.btn:hover{background:var(--hover)}.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:1.2rem;color:var(--mute);font-size:.9rem}.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--k);margin-right:.4rem;vertical-align:-1px}
+#cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.dow{padding:.5rem;text-align:center;color:var(--mute);font-weight:600;font-size:.85rem;border-bottom:1px solid var(--line)}
+.cell{min-height:6.4rem;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:.35rem;text-align:left;background:transparent;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:.2rem;align-items:stretch;min-width:0}
+.cell:nth-child(7n+7){border-right:0}button.cell{cursor:pointer}button.cell:hover{background:var(--hover)}.cell.blank{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.dn{font-weight:600;font-size:.9rem}.today .dn{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:99px;background:var(--amber);color:var(--bg);padding:0 .35rem;align-self:flex-start}
+.cell.sel{outline:2px solid var(--amber);outline-offset:-2px}button.cell:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.ev{display:block;font-size:.75rem;line-height:1.3;padding:.1rem .35rem;border-radius:4px;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 17%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more{font-size:.75rem;color:var(--mute)}
+.cal-detail{margin-top:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}.cal-detail h3{font-size:1.2rem;margin-bottom:.4rem}.dev{margin:.5rem 0}
+tr.mh th{background:var(--hover);color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:1.05rem}tr.past td{opacity:.55}
+@media (max-width:640px){.cell{min-height:3.8rem;flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:.25rem;padding:.3rem}.dn{width:100%}.ev{font-size:0;padding:0;width:.6rem;height:.6rem;border:0;border-radius:99px;background:var(--k)}.more{display:none}}
 </style></head><body>
 <header class="bar"><a class="brand" href="#top">%%NAME%%</a><nav aria-label="Sections"><a href="#ipos">IPOs</a><a href="#notes">AI notes</a><a href="#earnings">Earnings</a><a href="#filings">Filings</a><a href="#calendar">Calendar</a><a href="#tools">Calculator</a></nav></header>
 <main id="top">
