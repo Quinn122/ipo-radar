@@ -1,5 +1,20 @@
 [
  {
+  "id": "0000320187-26-000235",
+  "ticker": "NKE",
+  "name": "NIKE, Inc.",
+  "period": "Q",
+  "period_end": "2026-11-30",
+  "filed": "2026-12-30",
+  "revenue": 11023000000,
+  "revenue_yoy": -11.3,
+  "net_income": 543000000,
+  "net_income_yoy": -31.4,
+  "eps": 0.37,
+  "eps_prev": 0.53,
+  "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm"
+ },
+ {
   "id": "0001467373-26-000057",
   "ticker": "ACN",
   "name": "Accenture plc",
